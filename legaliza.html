@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroLink - Legaliza Já | Protótipo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2E7D32;
+            --primary-light: #4CAF50;
+            --secondary: #F57C00;
+            --accent: #00BCD4;
+            --dark: #1B5E20;
+            --darker: #0D3310;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: linear-gradient(135deg, var(--darker) 0%, #0a1f0c 100%);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Header */
+        .app-header {
+            background: rgba(13, 51, 16, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem 0;
+        }
+
+        .brand {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: var(--primary-light);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 2rem 0;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            color: var(--primary-light);
+        }
+
+        .badge-proto {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: rgba(0, 188, 212, 0.2);
+            border: 1px solid var(--accent);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: var(--accent);
+            margin-left: 1rem;
+        }
+
+        /* Progress Steps */
+        .progress-container {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .progress-line {
+            position: absolute;
+            top: 20px;
+            left: 10%;
+            right: 10%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            z-index: 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-light), var(--accent));
+            border-radius: 2px;
+            transition: width 0.5s ease;
+        }
+
+        .step-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            cursor: pointer;
+        }
+
+        .step-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .step-item.active .step-circle,
+        .step-item.completed .step-circle {
+            background: var(--primary-light);
+            border-color: var(--primary-light);
+        }
+
+        .step-item.completed .step-circle {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .step-label {
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.5);
+            text-align: center;
+        }
+
+        .step-item.active .step-label {
+            color: var(--primary-light);
+            font-weight: 600;
+        }
+
+        /* Form Container */
+        .form-container {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 2.5rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .form-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-subtitle {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Form Groups */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .form-label span {
+            color: #ef4444;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .form-input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        select.form-input {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='white' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+        }
+
+        select.form-input option {
+            background: var(--darker);
+            color: #fff;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 576px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Upload Area */
+        .upload-area {
+            border: 2px dashed rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary-light);
+            background: rgba(76, 175, 80, 0.05);
+        }
+
+        .upload-area i {
+            font-size: 2.5rem;
+            color: var(--primary-light);
+            margin-bottom: 1rem;
+        }
+
+        .upload-area h5 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-area p {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.85rem;
+            margin: 0;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn-primary-legal {
+            flex: 1;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary-legal:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-secondary-legal {
+            padding: 1rem 2rem;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary-legal:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Info Cards */
+        .info-card {
+            background: rgba(0, 188, 212, 0.1);
+            border: 1px solid rgba(0, 188, 212, 0.2);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-card i {
+            color: var(--accent);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-card h5 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-card p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* Document List */
+        .doc-list {
+            margin-bottom: 2rem;
+        }
+
+        .doc-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            margin-bottom: 0.8rem;
+        }
+
+        .doc-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(245, 124, 0, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary);
+            font-size: 1.3rem;
+        }
+
+        .doc-info {
+            flex: 1;
+        }
+
+        .doc-info h6 {
+            font-size: 0.95rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .doc-info p {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.8rem;
+            margin: 0;
+        }
+
+        .doc-status {
+            padding: 0.4rem 1rem;
+            background: rgba(76, 175, 80, 0.2);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: var(--primary-light);
+            font-weight: 600;
+        }
+
+        .doc-status.pending {
+            background: rgba(245, 124, 0, 0.2);
+            color: var(--secondary);
+        }
+
+        /* Success Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .success-card {
+            background: linear-gradient(145deg, #1a3a1c, #0d3310);
+            border: 1px solid rgba(0, 188, 212, 0.3);
+            border-radius: 24px;
+            padding: 3rem 2rem;
+            text-align: center;
+            max-width: 450px;
+            animation: scaleIn 0.5s ease;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--accent), #0097A7);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 3rem;
+            color: #fff;
+            animation: pulse 1s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .success-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .success-card p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 1.5rem;
+        }
+
+        .certificate-preview {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .certificate-preview h6 {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .certificate-preview h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .certificate-preview p {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin: 0;
+        }
+
+        .success-btn {
+            padding: 1rem 2rem;
+            background: var(--accent);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .success-btn:hover {
+            background: #00ACC1;
+        }
+
+        /* Step Content */
+        .step-content {
+            display: none;
+        }
+
+        .step-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Checkbox */
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 0.2rem;
+            accent-color: var(--primary-light);
+        }
+
+        .checkbox-group label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .checkbox-group a {
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="app-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-6">
+                    <a href="index.html" class="brand"><i class="fas fa-seedling me-2"></i>Agro<span>Link</span></a>
+                </div>
+                <div class="col-6 text-end">
+                    <span style="color: rgba(255,255,255,0.6); font-size: 0.9rem;"><i class="fas fa-file-signature me-1"></i>Formalização Digital</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <a href="index.html#pilares" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Voltar para AgroLink
+            </a>
+            
+            <div class="text-center mb-4">
+                <h1 class="d-inline-block">Legaliza Já</h1>
+                <span class="badge-proto"><i class="fas fa-flask me-1"></i>Protótipo</span>
+            </div>
+
+            <!-- USSD e Agência Móvel -->
+            <div class="alert alert-info mb-4" style="background: rgba(0, 188, 212, 0.15); border: 1px solid rgba(0, 188, 212, 0.3); color: #fff; border-radius: 16px; padding: 1.5rem;">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-start gap-3">
+                            <i class="fas fa-mobile-alt" style="font-size: 2rem; color: var(--accent);"></i>
+                            <div>
+                                <h5 style="margin-bottom: 0.5rem; color: var(--accent);"><i class="fas fa-hashtag me-2"></i>Formalização via USSD</h5>
+                                <p style="margin: 0; color: rgba(255,255,255,0.8);">Para produtores sem smartphone, o sistema USSD permite iniciar a formalização digitando códigos no telefone simples. Digite *456#, escolha a opção "Formalização", informe nome, número de BI e dados do negócio. Receberá SMS ou ligação da StartGrow com os encaminhamentos.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mt-3 mt-md-0">
+                        <div class="d-flex align-items-start gap-3">
+                            <i class="fas fa-truck" style="font-size: 2rem; color: var(--primary-light);"></i>
+                            <div>
+                                <h5 style="margin-bottom: 0.5rem; color: var(--primary-light);"><i class="fas fa-file-alt me-2"></i>Agência Móvel de Documentos</h5>
+                                <p style="margin: 0; color: rgba(255,255,255,0.8);">A nossa agência móvel vai até ao meio rural recolher os documentos necessários (BI, certidão de nascimento, comprovativo de morada) e facilitar todo o processo de formalização, sem o produtor precisar deslocar-se.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Steps -->
+            <div class="progress-container">
+                <div class="progress-line">
+                    <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+                </div>
+                <div class="step-item active" onclick="goToStep(1)">
+                    <div class="step-circle">1</div>
+                    <span class="step-label">Dados Pessoais</span>
+                </div>
+                <div class="step-item" onclick="goToStep(2)">
+                    <div class="step-circle">2</div>
+                    <span class="step-label">Negócio</span>
+                </div>
+                <div class="step-item" onclick="goToStep(3)">
+                    <div class="step-circle">3</div>
+                    <span class="step-label">Documentos</span>
+                </div>
+                <div class="step-item" onclick="goToStep(4)">
+                    <div class="step-circle">4</div>
+                    <span class="step-label">Confirmação</span>
+                </div>
+            </div>
+
+            <!-- Form Container -->
+            <div class="form-container">
+                <!-- Step 1: Personal Data -->
+                <div class="step-content active" id="step1">
+                    <h3 class="form-title">Dados Pessoais</h3>
+                    <p class="form-subtitle">Informações do titular do negócio</p>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Nome Completo <span>*</span></label>
+                            <input type="text" class="form-input" placeholder="Ex: Maria João" id="fullName">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Número de BI <span>*</span></label>
+                            <input type="text" class="form-input" placeholder="110100000000" id="biNumber">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Data de Nascimento <span>*</span></label>
+                            <input type="date" class="form-input" id="birthDate">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Número de Telefone <span>*</span></label>
+                            <input type="tel" class="form-input" placeholder="84 000 0000" id="phone">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input" placeholder="exemplo@email.com" id="email">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Endereço Completo <span>*</span></label>
+                        <input type="text" class="form-input" placeholder="Bairro, Rua, Número, Cidade" id="address">
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn-primary-legal" onclick="nextStep()">
+                            Próximo <i class="fas fa-arrow-right ms-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Business Info -->
+                <div class="step-content" id="step2">
+                    <h3 class="form-title">Informações do Negócio</h3>
+                    <p class="form-subtitle">Detalhes sobre a sua atividade comercial</p>
+
+                    <div class="form-group">
+                        <label class="form-label">Nome do Negócio <span>*</span></label>
+                        <input type="text" class="form-input" placeholder="Ex: Horta da Maria" id="businessName">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Tipo de Atividade <span>*</span></label>
+                            <select class="form-input" id="activityType">
+                                <option value="">Selecione...</option>
+                                <option value="agricultura">Agricultura</option>
+                                <option value="comercio">Comércio</option>
+                                <option value="producao">Produção/Indústria</option>
+                                <option value="servicos">Prestação de Serviços</option>
+                                <option value="transporte">Transporte</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Província <span>*</span></label>
+                            <select class="form-input" id="province">
+                                <option value="">Selecione...</option>
+                                <option value="sofala">Sofala</option>
+                                <option value="manica">Manica</option>
+                                <option value="tete">Tete</option>
+                                <option value="zambezia">Zambezia</option>
+                                <option value="outra">Outra</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Descrição da Atividade <span>*</span></label>
+                        <input type="text" class="form-input" placeholder="Ex: Venda de produtos hortícolas" id="activityDesc">
+                    </div>
+
+                    <div class="info-card">
+                        <i class="fas fa-info-circle"></i>
+                        <h5>Por que formalizar?</h5>
+                        <p>A formalização permite aceder a financiamento bancário, participar em licitações públicas e expandir o seu negócio com segurança jurídica.</p>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn-secondary-legal" onclick="prevStep()">
+                            <i class="fas fa-arrow-left me-2"></i>Anterior
+                        </button>
+                        <button class="btn-primary-legal" onclick="nextStep()">
+                            Próximo <i class="fas fa-arrow-right ms-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Documents -->
+                <div class="step-content" id="step3">
+                    <h3 class="form-title">Documentos Necessários</h3>
+                    <p class="form-subtitle">Anexe os documentos para validação</p>
+
+                    <div class="doc-list">
+                        <div class="doc-item">
+                            <div class="doc-icon"><i class="fas fa-id-card"></i></div>
+                            <div class="doc-info">
+                                <h6>Cópia do Bilhete de Identidade</h6>
+                                <p>Formato: PDF, JPG ou PNG (max 5MB)</p>
+                            </div>
+                            <span class="doc-status pending">Pendente</span>
+                        </div>
+                        <div class="doc-item">
+                            <div class="doc-icon"><i class="fas fa-file-alt"></i></div>
+                            <div class="doc-info">
+                                <h6>Certidão de Nascimento ou NUIT</h6>
+                                <p>Formato: PDF, JPG ou PNG (max 5MB)</p>
+                            </div>
+                            <span class="doc-status pending">Pendente</span>
+                        </div>
+                        <div class="doc-item">
+                            <div class="doc-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div class="doc-info">
+                                <h6>Comprovativo de Morada</h6>
+                                <p>Formato: PDF, JPG ou PNG (max 5MB)</p>
+                            </div>
+                            <span class="doc-status pending">Pendente</span>
+                        </div>
+                    </div>
+
+                    <div class="upload-area" onclick="simulateUpload()">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <h5>Clique para fazer upload</h5>
+                        <p>ou arraste os ficheiros para aqui</p>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="terms">
+                        <label for="terms">Confirmo que todas as informações fornecidas são verdadeiras e aceito os <a href="#">termos de serviço</a>.</label>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn-secondary-legal" onclick="prevStep()">
+                            <i class="fas fa-arrow-left me-2"></i>Anterior
+                        </button>
+                        <button class="btn-primary-legal" onclick="nextStep()">
+                            Próximo <i class="fas fa-arrow-right ms-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Confirmation -->
+                <div class="step-content" id="step4">
+                    <h3 class="form-title">Revisão e Confirmação</h3>
+                    <p class="form-subtitle">Verifique os dados antes de submeter</p>
+
+                    <div class="info-card">
+                        <i class="fas fa-user"></i>
+                        <h5>Dados Pessoais</h5>
+                        <p id="summaryPersonal">Maria João | BI: 110100000000 | 84 000 0000</p>
+                    </div>
+
+                    <div class="info-card">
+                        <i class="fas fa-store"></i>
+                        <h5>Dados do Negócio</h5>
+                        <p id="summaryBusiness">Horta da Maria | Agricultura | Sofala</p>
+                    </div>
+
+                    <div class="info-card">
+                        <i class="fas fa-file-check"></i>
+                        <h5>Documentos</h5>
+                        <p>3 documentos anexados e validados</p>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="authorize">
+                        <label for="authorize">Autorizo o AgroLink a processar os meus dados e encaminhar o pedido aos serviços competentes.</label>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn-secondary-legal" onclick="prevStep()">
+                            <i class="fas fa-arrow-left me-2"></i>Anterior
+                        </button>
+                        <button class="btn-primary-legal" onclick="submitForm()">
+                            <i class="fas fa-check-circle me-2"></i>Submeter Pedido
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="success-card">
+            <div class="success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h3>Pedido Submetido!</h3>
+            <p>O seu pedido de formalização foi registado com sucesso.</p>
+            
+            <div class="certificate-preview">
+                <h6>Número de Pedido</h6>
+                <h4 id="requestNumber">LJ-2024-000001</h4>
+                <p>Guarde este número para acompanhar o estado do seu pedido.</p>
+            </div>
+            
+            <div class="certificate-preview">
+                <h6>Próximos Passos</h6>
+                <p style="margin: 0;">1. Receberá SMS de confirmação em 24h<br>
+                2. Visite o balcão único com BI original<br>
+                3. Retire o seu alvará em 5 dias úteis</p>
+            </div>
+            
+            <button class="success-btn" onclick="finish()">
+                <i class="fas fa-home me-2"></i>Voltar ao Início
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 4;
+
+        function updateProgress() {
+            const progress = ((currentStep - 1) / (totalSteps - 1)) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            
+            document.querySelectorAll('.step-item').forEach((item, index) => {
+                item.classList.remove('active', 'completed');
+                if (index + 1 < currentStep) {
+                    item.classList.add('completed');
+                    item.querySelector('.step-circle').innerHTML = '<i class="fas fa-check"></i>';
+                } else if (index + 1 === currentStep) {
+                    item.classList.add('active');
+                    item.querySelector('.step-circle').textContent = index + 1;
+                } else {
+                    item.querySelector('.step-circle').textContent = index + 1;
+                }
+            });
+        }
+
+        function showStep(step) {
+            document.querySelectorAll('.step-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(`step${step}`).classList.add('active');
+            currentStep = step;
+            updateProgress();
+        }
+
+        function nextStep() {
+            if (currentStep < totalSteps) {
+                // Update summary on step 4
+                if (currentStep === 3) {
+                    updateSummary();
+                }
+                showStep(currentStep + 1);
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                showStep(currentStep - 1);
+            }
+        }
+
+        function goToStep(step) {
+            if (step <= currentStep) {
+                showStep(step);
+            }
+        }
+
+        function updateSummary() {
+            const name = document.getElementById('fullName').value || 'Maria João';
+            const bi = document.getElementById('biNumber').value || '110100000000';
+            const phone = document.getElementById('phone').value || '84 000 0000';
+            const business = document.getElementById('businessName').value || 'Horta da Maria';
+            const activity = document.getElementById('activityType');
+            const activityText = activity.options[activity.selectedIndex].text || 'Agricultura';
+            const province = document.getElementById('province');
+            const provinceText = province.options[province.selectedIndex].text || 'Sofala';
+            
+            document.getElementById('summaryPersonal').textContent = `${name} | BI: ${bi} | ${phone}`;
+            document.getElementById('summaryBusiness').textContent = `${business} | ${activityText} | ${provinceText}`;
+        }
+
+        function simulateUpload() {
+            const statuses = document.querySelectorAll('.doc-status');
+            statuses.forEach((status, index) => {
+                setTimeout(() => {
+                    status.textContent = 'Validado';
+                    status.classList.remove('pending');
+                    status.style.background = 'rgba(76, 175, 80, 0.2)';
+                    status.style.color = 'var(--primary-light)';
+                }, (index + 1) * 500);
+            });
+            
+            // Show notification
+            const notif = document.createElement('div');
+            notif.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background: var(--primary-light);
+                color: #fff;
+                padding: 1rem 1.5rem;
+                border-radius: 12px;
+                font-weight: 600;
+                z-index: 3000;
+                animation: slideIn 0.3s ease;
+            `;
+            notif.innerHTML = '<i class="fas fa-check-circle me-2"></i>Documentos carregados com sucesso!';
+            document.body.appendChild(notif);
+            
+            setTimeout(() => notif.remove(), 3000);
+        }
+
+        function submitForm() {
+            const btn = document.querySelector('#step4 .btn-primary-legal');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Processando...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                // Generate request number
+                const num = 'LJ-2024-' + String(Math.floor(Math.random() * 900000) + 100000);
+                document.getElementById('requestNumber').textContent = num;
+                
+                document.getElementById('successModal').classList.add('active');
+            }, 2000);
+        }
+
+        function finish() {
+            window.location.href = 'index.html';
+        }
+
+        // Close modal on outside click
+        document.getElementById('successModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('successModal')) {
+                finish();
+            }
+        });
+
+        // Initialize
+        updateProgress();
+    </script>
+</body>
+</html>

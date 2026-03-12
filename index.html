@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroLink Digital - Transformando Negócios Informais em Sustentáveis</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Open+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        :root {
+            --primary: #2E7D32;
+            --primary-light: #4CAF50;
+            --secondary: #F57C00;
+            --accent: #00BCD4;
+            --dark: #1B5E20;
+            --darker: #0D3310;
+            --light: #E8F5E9;
+            --glass: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: linear-gradient(135deg, var(--darker) 0%, #0a1f0c 100%);
+            color: #fff;
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Canvas Background */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(13, 51, 16, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 0.5rem 0;
+            background: rgba(13, 51, 16, 0.98);
+        }
+
+        .navbar-brand {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.6rem;
+            color: #fff !important;
+        }
+
+        .navbar-brand span {
+            color: var(--primary-light);
+        }
+
+        .nav-link {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.85) !important;
+            margin: 0 0.3rem;
+            padding: 0.5rem 1rem !important;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #fff !important;
+            background: rgba(76, 175, 80, 0.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.5;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(13, 51, 16, 0.95) 0%, rgba(13, 51, 16, 0.8) 50%, rgba(46, 125, 50, 0.4) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.5rem;
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid var(--primary-light);
+            border-radius: 50px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--primary-light);
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title .highlight {
+            color: var(--secondary);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 2rem;
+            max-width: 650px;
+        }
+
+        .btn-agro {
+            padding: 1rem 2.5rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary-agro {
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            color: #fff;
+            box-shadow: 0 10px 30px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-primary-agro:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(76, 175, 80, 0.5);
+            color: #fff;
+        }
+
+        .btn-outline-agro {
+            background: transparent;
+            color: #fff;
+            border: 2px solid var(--secondary);
+            box-shadow: 0 0 20px rgba(245, 124, 0, 0.2);
+        }
+
+        .btn-outline-agro:hover {
+            background: var(--secondary);
+            color: #fff;
+            box-shadow: 0 0 30px rgba(245, 124, 0, 0.4);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: left;
+        }
+
+        .stat-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--secondary);
+            display: block;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 0.3rem;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 0;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-badge {
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            background: rgba(76, 175, 80, 0.15);
+            border: 1px solid var(--primary-light);
+            border-radius: 50px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: var(--primary-light);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.15rem;
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+            height: 100%;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary-light);
+            box-shadow: 0 20px 50px rgba(76, 175, 80, 0.2);
+        }
+
+        .card-icon {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: #fff;
+            margin-bottom: 1.3rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+        }
+
+        .card-text {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Problem Section */
+        .problem-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.2rem;
+            padding: 1.3rem;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .problem-item:hover {
+            border-color: rgba(239, 68, 68, 0.5);
+            transform: translateX(8px);
+        }
+
+        .problem-icon {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ef4444;
+            font-size: 1.2rem;
+        }
+
+        .problem-content h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+
+        .problem-content p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* Pillars Section */
+        .pillars-section {
+            background: linear-gradient(180deg, transparent 0%, rgba(46, 125, 50, 0.1) 50%, transparent 100%);
+        }
+
+        .pillar-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pillar-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-light), var(--secondary));
+        }
+
+        .pillar-number {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: rgba(76, 175, 80, 0.15);
+            line-height: 1;
+        }
+
+        .pillar-image {
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .pillar-image img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .pillar-card:hover .pillar-image img {
+            transform: scale(1.08);
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0 0;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 0.5rem 0;
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 0.9rem;
+        }
+
+        .feature-list li i {
+            color: var(--primary-light);
+            font-size: 0.85rem;
+        }
+
+        /* Impact Section */
+        .impact-card {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+        }
+
+        .impact-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--secondary), #FF9800);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #fff;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 10px 30px rgba(245, 124, 0, 0.3);
+        }
+
+        .impact-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--secondary);
+            line-height: 1;
+        }
+
+        .impact-label {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 0.5rem;
+        }
+
+        /* Prototype Section */
+        .phone-mockup {
+            position: relative;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .phone-frame {
+            background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+            border-radius: 45px;
+            padding: 12px;
+            box-shadow:
+                0 0 0 2px rgba(255, 255, 255, 0.1),
+                0 40px 80px rgba(0, 0, 0, 0.5),
+                0 0 50px rgba(76, 175, 80, 0.2);
+        }
+
+        .phone-screen {
+            background: #000;
+            border-radius: 35px;
+            overflow: hidden;
+            aspect-ratio: 9/19;
+        }
+
+        .phone-screen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .phone-notch {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 25px;
+            background: #000;
+            border-radius: 15px;
+        }
+
+        /* Market Section */
+        .market-card {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+        }
+
+        .market-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-light), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        .market-unit {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .market-label {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 0.8rem;
+        }
+
+        /* Roadmap */
+        .roadmap-item {
+            position: relative;
+            padding-left: 2.5rem;
+            padding-bottom: 2.5rem;
+            border-left: 2px solid var(--glass-border);
+        }
+
+        .roadmap-item:last-child {
+            border-left: 2px solid transparent;
+            padding-bottom: 0;
+        }
+
+        .roadmap-dot {
+            position: absolute;
+            left: -9px;
+            top: 0;
+            width: 18px;
+            height: 18px;
+            background: var(--primary);
+            border-radius: 50%;
+            border: 3px solid var(--darker);
+        }
+
+        .roadmap-dot.active {
+            background: var(--secondary);
+            box-shadow: 0 0 15px rgba(245, 124, 0, 0.5);
+        }
+
+        .roadmap-phase {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            color: var(--primary-light);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .roadmap-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 0.3rem 0 0.5rem;
+        }
+
+        .roadmap-desc {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.95rem;
+        }
+
+        /* Investment Section */
+        .investment-card {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            border: 2px solid var(--glass-border);
+            position: relative;
+        }
+
+        .investment-card.featured {
+            border-color: var(--secondary);
+            box-shadow: 0 0 50px rgba(245, 124, 0, 0.15);
+            transform: scale(1.03);
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--secondary);
+            color: #fff;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .investment-amount {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-light);
+            line-height: 1;
+        }
+
+        .investment-currency {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .investment-type {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.85);
+            margin: 1rem 0;
+            font-weight: 600;
+        }
+
+        .investment-list {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem 0;
+        }
+
+        .investment-list li {
+            padding: 0.5rem 0;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        .investment-list li i {
+            color: var(--secondary);
+            margin-right: 0.5rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 60%);
+            animation: pulse 5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: scale(1.1);
+                opacity: 0.8;
+            }
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--darker);
+            border-top: 1px solid var(--glass-border);
+            padding: 4rem 0 1.5rem;
+        }
+
+        .footer-brand {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand span {
+            color: var(--primary-light);
+        }
+
+        .footer-text {
+            color: rgba(255, 255, 255, 0.6);
+            max-width: 350px;
+            font-size: 0.95rem;
+        }
+
+        .footer-links h5 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            color: var(--primary-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.7rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-light);
+            padding-left: 5px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+        }
+
+        .footer-social a {
+            width: 42px;
+            height: 42px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            background: var(--primary-light);
+            border-color: var(--primary-light);
+            transform: translateY(-4px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--glass-border);
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.85rem;
+        }
+
+        /* Scroll animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        /* Floating elements */
+        .float-element {
+            animation: float 5s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        /* Loading Screen */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--darker);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader-content {
+            text-align: center;
+        }
+
+        .loader-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        .loader-logo span {
+            color: var(--primary-light);
+        }
+
+        .loader-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid var(--glass-border);
+            border-top-color: var(--primary-light);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Scroll Progress */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-light), var(--secondary));
+            z-index: 9999;
+            transition: width 0.1s ease;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--darker);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--primary-light), var(--primary));
+            border-radius: 4px;
+        }
+
+        /* Responsive */
+        @media (max-width: 991px) {
+            .hero-stats {
+                gap: 2rem;
+            }
+
+            .investment-card.featured {
+                transform: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 3.5rem 0;
+            }
+
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .market-number {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-logo">Agro<span>Link</span></div>
+            <div class="loader-spinner"></div>
+        </div>
+    </div>
+
+    <!-- Scroll Progress -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Background Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-seedling me-2 text-success"></i>Agro<span>Link</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#desafio">Desafio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#pilares">Pilares</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#impacto">Impacto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#mercado">Mercado</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <img src="images/hero-agrolink.jpg" alt="" class="hero-bg">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7 hero-content">
+                    <div class="hero-badge float-element">
+                        <i class="fas fa-map-marker-alt"></i> Corredor da Beira, Moçambique
+                    </div>
+                    <h1 class="hero-title">
+                        Transformando Negócios <br>
+                        <span class="highlight">Informais</span> em <br>
+                        Sustentáveis
+                    </h1>
+                    <p class="hero-subtitle">
+                        O AgroLink Digital é um ecossistema que conecta produtores e comerciantes
+                        ao mercado, aos serviços financeiros via M-Pesa e à formalização legal.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#pilares" class="btn btn-agro btn-primary-agro">
+                            <i class="fas fa-rocket me-2"></i>Conhecer Pilares
+                        </a>
+                        <a href="#investir" class="btn btn-agro btn-outline-agro">
+                            <i class="fas fa-hand-holding-usd me-2"></i>Quero Investir
+                        </a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="85">0</span>
+                            <span class="stat-label">% Economia Informal</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="70">0</span>
+                            <span class="stat-label">% Sem Acesso Bancário</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="12">0</span>
+                            <span class="stat-label">M Produtores Rurais</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5 d-none d-lg-block">
+                    <div class="phone-mockup float-element">
+                        <div class="phone-frame">
+                            <div class="phone-screen">
+                                <img src="images/app-agrolink.jpg" alt="AgroLink App">
+                            </div>
+                        </div>
+                        <div class="phone-notch"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section id="desafio">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-badge">O Desafio</span>
+                <h2 class="section-title">Três Barreiras ao Crescimento</h2>
+                <p class="section-subtitle">O setor informal em Moçambique enfrenta desafios estruturais que limitam o
+                    desenvolvimento</p>
+            </div>
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="problem-list reveal">
+                        <div class="problem-item">
+                            <div class="problem-icon">
+                                <i class="fas fa-store-slash"></i>
+                            </div>
+                            <div class="problem-content">
+                                <h4>Dificuldade de Acesso ao Mercado</h4>
+                                <p>Produtores agrícolas dependem de intermediários que compram a preços baixos. Falta
+                                    conexão direta com consumidores e compradores.</p>
+                            </div>
+                        </div>
+                        <div class="problem-item">
+                            <div class="problem-icon">
+                                <i class="fas fa-university"></i>
+                            </div>
+                            <div class="problem-content">
+                                <h4>Exclusão Financeira e Burlas</h4>
+                                <p>70% da população não tem conta bancária, o que dificulta receber pagamentos digitais. Além disso, muitos produtores são enganados por supostos clientes que os levam ao meio urbano para pagar e acabam burlando ou pagando menos do que o combinado.</p>
+                            </div>
+                        </div>
+                        <div class="problem-item">
+                            <div class="problem-icon">
+                                <i class="fas fa-file-excel"></i>
+                            </div>
+                            <div class="problem-content">
+                                <h4>Falta de Formalização Empresarial</h4>
+                                <p>Muitos produtores rurais não têm acesso a informação e entidades para formalizar os seus negócios, ficando dependentes de intermediários para vender os seus produtos.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 reveal">
+                    <div class="glass-card">
+                        <img src="images/corredor-beira.jpg" alt="Corredor da Beira" class="img-fluid rounded-4 mb-3">
+                        <h5 class="card-title">Corredor da Beira: Oportunidade Estratégica</h5>
+                        <p class="card-text">Região com maior potencial agrícola de Moçambique, conectando produtores
+                            rurais aos principais centros urbanos e portos de exportação.</p>
+                        <div class="d-flex gap-3 mt-3">
+                            <div class="text-center">
+                                <h6 class="text-success mb-0">5M</h6>
+                                <small class="text-light">Hectares Aráveis</small>
+                            </div>
+                            <div class="text-center">
+                                <h6 class="text-success mb-0">2.5M</h6>
+                                <small class="text-light">Agricultores</small>
+                            </div>
+                            <div class="text-center">
+                                <h6 class="text-success mb-0">35%</h6>
+                                <small class="text-light">PIB Agrícola</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Three Pillars Section -->
+    <section class="pillars-section" id="pilares">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-badge">A Nossa Solução</span>
+                <h2 class="section-title">Três Pilares para a Transformação</h2>
+                <p class="section-subtitle">Um ecossistema integrado que resolve os desafios do setor informal</p>
+            </div>
+            <div class="row g-4">
+                <!-- Pillar 1: Feira Digital -->
+                <div class="col-lg-4 reveal">
+                    <a href="feira-digital.html" style="text-decoration: none; color: inherit;">
+                        <div class="glass-card pillar-card h-100">
+                            <div class="pillar-number">01</div>
+                            <div class="pillar-image">
+                                <img src="images/feira-digital-futura.jpg" alt="Feira Digital">
+                            </div>
+                            <div class="card-icon">
+                                <i class="fas fa-store"></i>
+                            </div>
+                            <h4 class="card-title">Feira Digital <i class="fas fa-external-link-alt"
+                                    style="font-size: 0.7em; color: var(--primary-light);"></i></h4>
+                            <p class="card-text">Mercado online que conecta diretamente produtores agrícolas,
+                                comerciantes e consumidores. Para produtores sem smartphone, disponibilizamos uma <strong>agência móvel da StartGrow</strong> que facilita o mercado direto.</p>
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check-circle"></i> Venda direta de produtos agrícolas</li>
+                                <li><i class="fas fa-check-circle"></i> Redução de intermediários</li>
+                                <li><i class="fas fa-check-circle"></i> Transparência de preços em MZN</li>
+                                <li><i class="fas fa-check-circle"></i> Aumento da renda para produtores</li>
+                                <li><i class="fas fa-check-circle"></i> Logística integrada</li>
+                                <li><i class="fas fa-check-circle"></i> Agência móvel para produtores sem smartphone</li>
+                            </ul>
+                            <div class="mt-3 text-center">
+                                <span class="btn btn-sm"
+                                    style="background: var(--primary-light); color: #fff; border-radius: 20px; padding: 0.4rem 1.2rem; font-size: 0.8rem;">
+                                    <i class="fas fa-play me-1"></i>Testar Protótipo
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Pillar 2: FinTech Popular -->
+                <div class="col-lg-4 reveal">
+                    <a href="fintech.html" style="text-decoration: none; color: inherit;">
+                        <div class="glass-card pillar-card h-100">
+                            <div class="pillar-number">02</div>
+                            <div class="pillar-image">
+                                <img src="images/fintech-rural.jpg" alt="FinTech Popular">
+                            </div>
+                            <div class="card-icon" style="background: linear-gradient(135deg, #F57C00, #FF9800);">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <h4 class="card-title">FinTech Popular <i class="fas fa-external-link-alt"
+                                    style="font-size: 0.7em; color: var(--secondary);"></i></h4>
+                            <p class="card-text">Integração com M-Pesa para transações simples, seguras e acessíveis a
+                                todos. Contamos com <strong>agentes de carteiras móveis M-Pesa</strong> nas áreas rurais e <strong>sistema USSD da Vodacom</strong> para pagamentos sem smartphone.</p>
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check-circle"></i> Pagamentos digitais via M-Pesa</li>
+                                <li><i class="fas fa-check-circle"></i> Agentes M-Pesa em áreas rurais</li>
+                                <li><i class="fas fa-check-circle"></i> Sistema USSD para telefones simples</li>
+                                <li><i class="fas fa-check-circle"></i> Transferências instantâneas</li>
+                                <li><i class="fas fa-check-circle"></i> Histórico de transações</li>
+                                <li><i class="fas fa-check-circle"></i> Microcrédito baseado em dados</li>
+                            </ul>
+                            <div class="mt-3 text-center">
+                                <span class="btn btn-sm"
+                                    style="background: var(--secondary); color: #fff; border-radius: 20px; padding: 0.4rem 1.2rem; font-size: 0.8rem;">
+                                    <i class="fas fa-play me-1"></i>Testar Protótipo
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Pillar 3: Legaliza Já -->
+                <div class="col-lg-4 reveal">
+                    <a href="legaliza.html" style="text-decoration: none; color: inherit;">
+                        <div class="glass-card pillar-card h-100">
+                            <div class="pillar-number">03</div>
+                            <div class="pillar-image">
+                                <img src="images/legaliza-ja.jpg" alt="Legaliza Já">
+                            </div>
+                            <div class="card-icon" style="background: linear-gradient(135deg, #00BCD4, #0097A7);">
+                                <i class="fas fa-file-signature"></i>
+                            </div>
+                            <h4 class="card-title">Legaliza Já <i class="fas fa-external-link-alt"
+                                    style="font-size: 0.7em; color: var(--accent);"></i></h4>
+                            <p class="card-text">Sistema digital de orientação e encaminhamento para formalização de
+                                negócios. Para produtores sem smartphone, o <strong>sistema USSD</strong> permite iniciar a formalização digitando códigos no telefone simples, e a nossa <strong>agência móvel</strong> recolhe os documentos.</p>
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check-circle"></i> Guia passo-a-passo de legalização</li>
+                                <li><i class="fas fa-check-circle"></i> Sistema USSD para telefones simples</li>
+                                <li><i class="fas fa-check-circle"></i> Agência móvel recolhe documentos</li>
+                                <li><i class="fas fa-check-circle"></i> Documentos pré-preenchidos</li>
+                                <li><i class="fas fa-check-circle"></i> Agendamento com serviços públicos</li>
+                                <li><i class="fas fa-check-circle"></i> Acesso a financiamento formal</li>
+                            </ul>
+                            <div class="mt-3 text-center">
+                                <span class="btn btn-sm"
+                                    style="background: var(--accent); color: #fff; border-radius: 20px; padding: 0.4rem 1.2rem; font-size: 0.8rem;">
+                                    <i class="fas fa-play me-1"></i>Testar Protótipo
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section id="impacto">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-badge">Impacto Social</span>
+                <h2 class="section-title">Transformando Vidas</h2>
+                <p class="section-subtitle">Foco especial em grupos vulneráveis e desenvolvimento sustentável</p>
+            </div>
+            <div class="row g-4 mb-5">
+                <div class="col-md-4 reveal">
+                    <div class="glass-card impact-card">
+                        <div class="impact-icon">
+                            <i class="fas fa-female"></i>
+                        </div>
+                        <h4 class="card-title">Mulheres Empreendedoras</h4>
+                        <p class="card-text">Capacitação e acesso a mercados para mulheres produtoras e comerciantes,
+                            promovendo independência económica.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 reveal">
+                    <div class="glass-card impact-card">
+                        <div class="impact-icon">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <h4 class="card-title">Jovens</h4>
+                        <p class="card-text">Oportunidades de emprego e empreendedorismo para jovens rurais, reduzindo a
+                            migração para cidades.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 reveal">
+                    <div class="glass-card impact-card">
+                        <div class="impact-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h4 class="card-title">Comunidades Rurais</h4>
+                        <p class="card-text">Desenvolvimento local sustentável através do fortalecimento da economia
+                            rural e agrícola.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3 reveal">
+                    <div class="glass-card market-card">
+                        <div class="impact-number" data-count="50000">0</div>
+                        <div class="impact-label">Produtores Conectados<br><small>(Ano 3)</small></div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 reveal">
+                    <div class="glass-card market-card">
+                        <div class="impact-number" data-count="30">0</div>
+                        <div class="impact-label">% Aumento de Renda<br><small>(Média por Produtor)</small></div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 reveal">
+                    <div class="glass-card market-card">
+                        <div class="impact-number" data-count="10000">0</div>
+                        <div class="impact-label">Negócios Legalizados<br><small>(Ano 3)</small></div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 reveal">
+                    <div class="glass-card market-card">
+                        <div class="impact-number" data-count="500">0</div>
+                        <div class="impact-label">Milhões MZN<br><small>Transacionados (Ano 3)</small></div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-5">
+                <div class="col-lg-8 mx-auto reveal">
+                    <div class="glass-card">
+                        <div class="row align-items-center">
+                            <div class="col-md-6">
+                                <img src="images/mulheres-empreendedoras.jpg" alt="Mulheres Empreendedoras"
+                                    class="img-fluid rounded-4">
+                            </div>
+                            <div class="col-md-6 mt-4 mt-md-0">
+                                <h4 class="card-title">Empoderamento Feminino</h4>
+                                <p class="card-text">Mulheres representam 60% dos agricultores em Moçambique. O AgroLink
+                                    Digital prioriza o acesso de mulheres à tecnologia, mercados e serviços financeiros.
+                                </p>
+                                <div class="d-flex gap-4 mt-3">
+                                    <div>
+                                        <h5 class="text-success mb-0">60%</h5>
+                                        <small class="text-light">Mulheres na Agricultura</small>
+                                    </div>
+                                    <div>
+                                        <h5 class="text-success mb-0">40%</h5>
+                                        <small class="text-light">Meta de Utilizadoras</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Market Section -->
+    <section id="mercado">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-badge">Oportunidade de Mercado</span>
+                <h2 class="section-title">Potencial em Moçambique</h2>
+                <p class="section-subtitle">Números que demonstram a escala da oportunidade</p>
+            </div>
+            <div class="row g-4 mb-5">
+                <div class="col-md-6 col-lg-3 reveal">
+                    <div class="glass-card market-card">
+                        <div class="market-number" data-count="32">0</div>
+                        <div class="market-unit">Milhões</div>
+                        <div class="market-label">População Total</div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 reveal">
+                    <div class="glass-card market-card">
+                        <div class="market-number" data-count="85">0</div>
+                        <div class="market-unit">%</div>
+                        <div class="market-label">Economia Informal</div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 reveal">
+                    <div class="glass-card market-card">
+                        <div class="market-number" data-count="12">0</div>
+                        <div class="market-unit">Milhões</div>
+                        <div class="market-label">Produtores Rurais</div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 reveal">
+                    <div class="glass-card market-card">
+                        <div class="market-number" data-count="15">0</div>
+                        <div class="market-unit">Milhões</div>
+                        <div class="market-label">Utilizadores M-Pesa</div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6 reveal">
+                    <div class="glass-card h-100">
+                        <h4 class="card-title mb-4">Modelo de Receita</h4>
+                        <div class="solution-image mb-4">
+                            <img src="images/ecossistema-agrolink.jpg" alt="Ecossistema AgroLink"
+                                class="img-fluid rounded-4">
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-dark table-borderless">
+                                <thead>
+                                    <tr>
+                                        <th>Fonte</th>
+                                        <th>Descrição</th>
+                                        <th>Taxa</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><i class="fas fa-store text-success me-2"></i>Feira Digital</td>
+                                        <td>Comissão sobre vendas</td>
+                                        <td>3-5%</td>
+                                    </tr>
+                                    <tr>
+                                        <td><i class="fas fa-mobile-alt text-warning me-2"></i>FinTech</td>
+                                        <td>Taxas de transação M-Pesa</td>
+                                        <td>1-2%</td>
+                                    </tr>
+                                    <tr>
+                                        <td><i class="fas fa-file-signature text-info me-2"></i>Legaliza Já</td>
+                                        <td>Serviços de formalização</td>
+                                        <td>MZN 500-2000</td>
+                                    </tr>
+                                    <tr>
+                                        <td><i class="fas fa-hand-holding-usd text-primary me-2"></i>Microcrédito</td>
+                                        <td>Juros sobre empréstimos</td>
+                                        <td>2-4% mês</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 reveal">
+                    <div class="glass-card h-100">
+                        <h4 class="card-title mb-4">Projeção Financeira (MZN)</h4>
+                        <div class="table-responsive">
+                            <table class="table table-dark table-borderless">
+                                <thead>
+                                    <tr class="text-success">
+                                        <th>Métrica</th>
+                                        <th>Ano 1</th>
+                                        <th>Ano 2</th>
+                                        <th>Ano 3</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Utilizadores</td>
+                                        <td>5,000</td>
+                                        <td>25,000</td>
+                                        <td>75,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Volume Transações</td>
+                                        <td>25M</td>
+                                        <td>150M</td>
+                                        <td>500M</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Receita</td>
+                                        <td>2.5M</td>
+                                        <td>15M</td>
+                                        <td>50M</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Negócios Legalizados</td>
+                                        <td>500</td>
+                                        <td>3,000</td>
+                                        <td>10,000</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="mt-4">
+                            <h6 class="text-success mb-3">Roadmap de Implementação</h6>
+                            <div class="roadmap-item">
+                                <div class="roadmap-dot active"></div>
+                                <div class="roadmap-phase">Fase 1 - 2026</div>
+                                <h6 class="roadmap-title">Lançamento Piloto</h6>
+                                <p class="roadmap-desc">Feira Digital e integração M-Pesa no Corredor da Beira</p>
+                            </div>
+                            <div class="roadmap-item">
+                                <div class="roadmap-dot"></div>
+                                <div class="roadmap-phase">Fase 2 - 2026</div>
+                                <h6 class="roadmap-title">Expansão</h6>
+                                <p class="roadmap-desc">Legaliza Já e microcrédito. Expansão para outras províncias</p>
+                            </div>
+                            <div class="roadmap-item">
+                                <div class="roadmap-dot"></div>
+                                <div class="roadmap-phase">Fase 3 - 2026</div>
+                                <h6 class="roadmap-title">Consolidação</h6>
+                                <p class="roadmap-desc">Ecossistema completo, lucratividade e expansão regional</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contacto">
+        <div class="container">
+            <div class="cta-content reveal">
+                <h2 class="cta-title">Pronto para Transformar Moçambique?</h2>
+                <p class="cta-subtitle">Experimente os nossos protótipos e veja o futuro do agronegócio digital</p>
+                <div class="d-flex flex-wrap justify-content-center gap-3">
+                    <a href="feira-digital.html" class="btn btn-light btn-lg px-5">
+                        <i class="fas fa-store me-2"></i>Testar Feira Digital
+                    </a>
+                    <a href="legaliza.html" class="btn btn-outline-light btn-lg px-5">
+                        <i class="fas fa-file-signature me-2"></i>Testar Legaliza Já
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-brand">Agro<span>Link</span></div>
+                    <p class="footer-text">Ecossistema digital que transforma negócios informais em sustentáveis,
+                        conectando produtores ao mercado, aos serviços financeiros e à formalização.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <div class="footer-links">
+                        <h5>Pilares</h5>
+                        <ul>
+                            <li><a href="#">Feira Digital</a></li>
+                            <li><a href="#">FinTech Popular</a></li>
+                            <li><a href="#">Legaliza Já</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <div class="footer-links">
+                        <h5>Empresa</h5>
+                        <ul>
+                            <li><a href="#">Sobre Nós</a></li>
+                            <li><a href="#">Equipa</a></li>
+                            <li><a href="#">Carreiras</a></li>
+                            <li><a href="#">Blog</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <div class="footer-links">
+                        <h5>Legal</h5>
+                        <ul>
+                            <li><a href="#">Termos de Uso</a></li>
+                            <li><a href="#">Privacidade</a></li>
+                            <li><a href="#">Cookies</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <div class="footer-links">
+                        <h5>Contacto</h5>
+                        <ul>
+                            <li><a href="mailto:info@agrolink.co.mz">info@agrolink.co.mz</a></li>
+                            <li><a href="tel:+258840000000">+258 84 000 0000</a></li>
+                            <li><a href="#">Beira, Moçambique</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AgroLink Digital, LDA. Todos os direitos reservados. | Corredor da Beira, Moçambique</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Loading Screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1200);
+        });
+
+        // Scroll Progress
+        window.addEventListener('scroll', () => {
+            const scrollProgress = document.getElementById('scrollProgress');
+            const scrollTop = document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const progress = (scrollTop / scrollHeight) * 100;
+            scrollProgress.style.width = progress + '%';
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Reveal animations
+        gsap.utils.toArray('.reveal').forEach(element => {
+            gsap.fromTo(element,
+                { opacity: 0, y: 40 },
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.7,
+                    ease: 'power3.out',
+                    scrollTrigger: {
+                        trigger: element,
+                        start: 'top 85%',
+                        toggleActions: 'play none none none'
+                    }
+                }
+            );
+        });
+
+        // Counter animation
+        gsap.utils.toArray('[data-count]').forEach(counter => {
+            const target = parseInt(counter.getAttribute('data-count'));
+            gsap.fromTo(counter,
+                { innerText: 0 },
+                {
+                    innerText: target,
+                    duration: 2,
+                    ease: 'power2.out',
+                    snap: { innerText: 1 },
+                    scrollTrigger: {
+                        trigger: counter,
+                        start: 'top 85%'
+                    },
+                    onUpdate: function () {
+                        counter.innerText = Math.round(this.targets()[0].innerText).toLocaleString();
+                    }
+                }
+            );
+        });
+
+        // Three.js Background Animation
+        const canvas = document.getElementById('bg-canvas');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+
+        // Create particles
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 1200;
+        const posArray = new Float32Array(particlesCount * 3);
+        const colorArray = new Float32Array(particlesCount * 3);
+
+        for (let i = 0; i < particlesCount * 3; i += 3) {
+            posArray[i] = (Math.random() - 0.5) * 50;
+            posArray[i + 1] = (Math.random() - 0.5) * 50;
+            posArray[i + 2] = (Math.random() - 0.5) * 50;
+
+            // Colors: green, orange, cyan
+            const colorChoice = Math.random();
+            if (colorChoice < 0.4) {
+                colorArray[i] = 0.18;
+                colorArray[i + 1] = 0.49;
+                colorArray[i + 2] = 0.2;
+            } else if (colorChoice < 0.7) {
+                colorArray[i] = 0.96;
+                colorArray[i + 1] = 0.49;
+                colorArray[i + 2] = 0;
+            } else {
+                colorArray[i] = 0;
+                colorArray[i + 1] = 0.74;
+                colorArray[i + 2] = 0.83;
+            }
+        }
+
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colorArray, 3));
+
+        const particlesMaterial = new THREE.PointsMaterial({
+            size: 0.06,
+            vertexColors: true,
+            transparent: true,
+            opacity: 0.7,
+            blending: THREE.AdditiveBlending
+        });
+
+        const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particlesMesh);
+
+        camera.position.z = 20;
+
+        // Mouse interaction
+        let mouseX = 0;
+        let mouseY = 0;
+
+        document.addEventListener('mousemove', (event) => {
+            mouseX = (event.clientX / window.innerWidth) * 2 - 1;
+            mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
+        });
+
+        // Animation loop
+        function animate() {
+            requestAnimationFrame(animate);
+
+            particlesMesh.rotation.x += 0.0002;
+            particlesMesh.rotation.y += 0.0004;
+
+            particlesMesh.rotation.x += mouseY * 0.0003;
+            particlesMesh.rotation.y += mouseX * 0.0003;
+
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+        // Resize handler
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Button click handlers
+        document.querySelectorAll('.btn-agro').forEach(btn => {
+            btn.addEventListener('click', function (e) {
+                if (this.textContent.includes('Selecionar') || this.textContent.includes('Contactar')) {
+                    e.preventDefault();
+                    alert('Obrigado pelo interesse! A nossa equipa entrará em contacto em breve.');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
